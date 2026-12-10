@@ -193,7 +193,7 @@ export default function Home() {
                   tracking-[-0.045em]
                   text-white
 
-                  text-[48px]
+                  text-[clamp(2.5rem,12vw,3rem)]
                   sm:text-[58px]
                   md:text-[70px]
                   lg:text-[62px]
@@ -379,7 +379,7 @@ export default function Home() {
               Welcome To
             </p>
 
-            <h2 className="mt-3 text-4xl font-black uppercase tracking-tight md:text-5xl">
+            <h2 className="mt-3 text-[clamp(1.75rem,8vw,2.25rem)] font-black uppercase tracking-tight md:text-5xl">
               HYD{" "}
               <span className="text-[#f5a400]">
                 Photography

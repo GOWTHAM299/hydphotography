@@ -43,7 +43,7 @@ export default function ServicesPage() {
 
       {/* HERO */}
 
-      <section className="bg-[#111111] px-6 py-32 text-white md:px-10 lg:px-16">
+      <section className="bg-[#111111] px-6 py-20 text-white md:px-10 md:py-32 lg:px-16">
 
         <div className="mx-auto max-w-[1400px]">
 

@@ -4,14 +4,14 @@ export default function AboutPage() {
   return (
     <main className="min-h-screen bg-white text-[#111111]">
 
-      <section className="bg-[#111111] px-6 py-32 text-white md:px-10 lg:px-16">
+      <section className="bg-[#111111] px-6 py-20 text-white md:px-10 md:py-32 lg:px-16">
         <div className="mx-auto max-w-[1400px]">
 
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#f5a400]">
             About Us
           </p>
 
-          <h1 className="mt-4 text-5xl font-black uppercase leading-none md:text-7xl">
+          <h1 className="mt-4 text-[clamp(1.75rem,9vw,3rem)] font-black uppercase leading-none md:text-7xl">
             More Than
             <span className="block text-[#f5a400]">
               Photography.
@@ -33,7 +33,7 @@ export default function AboutPage() {
             <img
               src={getOptimizedImagePath("/images/brand/hero.JPG")}
               alt="HYD Photography"
-              className="min-h-[450px] w-full object-cover"
+              className="min-h-[320px] w-full object-cover sm:min-h-[450px]"
             />
           </div>
 

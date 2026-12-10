@@ -4,7 +4,7 @@ export default function ContactPage() {
 
       {/* HERO */}
 
-      <section className="bg-[#111111] px-6 py-32 text-white md:px-10 lg:px-16">
+      <section className="bg-[#111111] px-6 py-20 text-white md:px-10 md:py-32 lg:px-16">
 
         <div className="mx-auto max-w-[1400px]">
 
@@ -33,7 +33,7 @@ export default function ContactPage() {
 
       <section className="px-6 py-20 md:px-10 md:py-28 lg:px-16">
 
-        <div className="mx-auto grid max-w-[1200px] gap-14 lg:grid-cols-2">
+        <div className="mx-auto grid max-w-[1200px] gap-10 md:gap-14 lg:grid-cols-2">
 
           {/* LEFT */}
 
@@ -43,7 +43,7 @@ export default function ContactPage() {
               Get In Touch
             </p>
 
-            <h2 className="mt-3 text-4xl font-black uppercase md:text-5xl">
+            <h2 className="mt-3 text-[clamp(1.625rem,8.5vw,2.25rem)] font-black uppercase md:text-5xl">
               Start A
               <span className="block text-[#f5a400]">
                 Conversation.
@@ -106,9 +106,9 @@ export default function ContactPage() {
 
           {/* RIGHT FORM */}
 
-          <div className="bg-[#faf9f6] p-7 md:p-10">
+          <div className="bg-[#faf9f6] p-4 sm:p-7 md:p-10">
 
-            <h3 className="text-2xl font-black uppercase">
+            <h3 className="text-xl font-black uppercase sm:text-2xl">
               Send An Enquiry
             </h3>
 
