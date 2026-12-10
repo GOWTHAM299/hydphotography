@@ -5,21 +5,25 @@ const works = [
     title: "Wedding Stories",
     category: "Wedding",
     image: "/images/wedding/wedding-01.JPG",
+    video: "/videos/reception-intro.mp4",
   },
   {
     title: "Beautiful Beginnings",
     category: "Pre-Wedding",
     image: "/images/pre-wedding/prewedding-01.jpg",
+    video: undefined,
   },
   {
     title: "Motherhood",
     category: "Maternity",
     image: "/images/maternity/33.jpg",
+    video: undefined,
   },
   {
     title: "Little Moments",
     category: "Baby & Kids",
     image: "/images/baby-kids/baby-01.jpg",
+    video: undefined,
   },
 ];
 
@@ -70,11 +74,24 @@ export default function PortfolioPage() {
                 className="group relative aspect-[4/5] overflow-hidden bg-black"
               >
 
-                <img
-                  src={getOptimizedImagePath(work.image)}
-                  alt={work.title}
-                  className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                />
+                {work.video ? (
+                  <video
+                    src={work.video}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    aria-label="Wedding Stories video"
+                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                  />
+                ) : (
+                  <img
+                    src={getOptimizedImagePath(work.image)}
+                    alt={work.title}
+                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                  />
+                )}
 
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
 

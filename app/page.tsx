@@ -1,4 +1,5 @@
 import { getOptimizedImagePath } from "./lib/image-asset";
+import HeroVideo from "./components/HeroVideo";
 
 const services = [
   {
@@ -34,21 +35,25 @@ const portfolio = [
     title: "Wedding Stories",
     category: "Wedding",
     image: "/images/wedding/wedding-01.JPG",
+    video: "/videos/reception-intro.mp4",
   },
   {
     title: "Beautiful Beginnings",
     category: "Pre-Wedding",
     image: "/images/pre-wedding/prewedding-01.jpg",
+    video: undefined,
   },
   {
     title: "Motherhood",
     category: "Maternity",
     image: "/images/maternity/33.jpg",
+    video: undefined,
   },
   {
     title: "Little Moments",
     category: "Baby & Kids",
     image: "/images/baby-kids/baby-01.jpg",
+    video: undefined,
   },
 ];
 
@@ -137,20 +142,27 @@ export default function Home() {
 
       <section
         id="home"
-        className="relative overflow-hidden bg-[#050505]"
+        className="relative h-[calc(100vh-76px)] overflow-hidden bg-[#050505] sm:h-[calc(100vh-84px)] lg:h-[calc(100vh-88px)]"
       >
-        <div className="mx-auto flex w-full max-w-[2560px] flex-col lg:flex-row">
+        <div className="relative mx-auto h-full w-full max-w-[2560px]">
 
-          {/* LEFT CONTENT */}
+          {/* FULL-SCREEN VIDEO */}
+
+          <div className="absolute inset-0 overflow-hidden bg-black">
+            <HeroVideo />
+            <div className="absolute inset-0 z-10 bg-gradient-to-r from-black/75 via-black/35 to-transparent" />
+          </div>
+
+          {/* HERO CONTENT */}
 
           <div
             className="
               relative
               z-20
               flex
+              h-full
               w-full
               items-center
-              bg-[#050505]
               px-6
               py-16
 
@@ -160,17 +172,14 @@ export default function Home() {
               md:px-12
               md:py-24
 
-              lg:min-h-screen
-              lg:w-[42%]
+              lg:w-full
               lg:px-12
-
-              xl:w-[40%]
               xl:px-16
 
               2xl:px-20
             "
           >
-            <div className="w-full max-w-[650px] lg:ml-auto lg:mr-4 xl:mr-8">
+            <div className="w-full max-w-[650px]">
 
               <p className="mb-5 text-[10px] font-bold uppercase tracking-[0.32em] text-[#f5a400] sm:text-xs md:text-sm xl:tracking-[0.38em]">
                 Capturing Moments
@@ -280,49 +289,6 @@ export default function Home() {
               </div>
 
             </div>
-          </div>
-
-
-          {/* RIGHT IMAGE */}
-
-          <div
-            className="
-              relative
-              flex
-              w-full
-              items-center
-              justify-center
-              overflow-hidden
-              bg-[#111111]
-
-              min-h-[500px]
-              sm:min-h-[580px]
-              md:min-h-[650px]
-
-              lg:min-h-screen
-              lg:w-[58%]
-              xl:w-[60%]
-            "
-          >
-            <img
-              src={getOptimizedImagePath("/images/brand/hero.JPG")}
-              alt="HYD Photography"
-              className="
-                relative
-                z-10
-                block
-                h-full
-                w-full
-                object-cover
-
-                object-[50%_42%]
-                md:object-[50%_45%]
-                lg:object-[50%_center]
-                xl:object-[50%_center]
-              "
-            />
-
-            <div className="absolute inset-0 z-20 bg-gradient-to-r from-black/10 via-transparent to-transparent" />
           </div>
 
 
@@ -613,11 +579,24 @@ export default function Home() {
                 className="group relative aspect-[4/5] overflow-hidden bg-black"
               >
 
-                <img
-                  src={getOptimizedImagePath(item.image)}
-                  alt={item.title}
-                  className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
-                />
+                {item.video ? (
+                  <video
+                    src={item.video}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    aria-label="Wedding Stories video"
+                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                  />
+                ) : (
+                  <img
+                    src={getOptimizedImagePath(item.image)}
+                    alt={item.title}
+                    className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                  />
+                )}
 
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-75" />
 

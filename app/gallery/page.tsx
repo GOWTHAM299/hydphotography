@@ -1,4 +1,5 @@
 import { getOptimizedImagePath } from "../lib/image-asset";
+import HeroVideo from "../components/HeroVideo";
 
 const galleryServices = [
   {
@@ -185,22 +186,29 @@ export default function GalleryPage() {
                 </div>
 
                 {service.images.length > 0 ? (
-                  <div className="columns-2 gap-3 sm:gap-4 xl:columns-3">
-                    {service.images.map((image, imageIndex) => (
-                      <div
-                        key={image}
-                        className="group mb-3 break-inside-avoid overflow-hidden bg-black sm:mb-4"
-                      >
-                        <img
-                          src={getOptimizedImagePath(image)}
-                          alt={`${service.service} photo ${imageIndex + 1}`}
-                          loading="lazy"
-                          decoding="async"
-                          className="block h-auto w-full transition-transform duration-700 group-hover:scale-105"
-                        />
+                  <>
+                    {service.id === "wedding" ? (
+                      <div className="relative mb-4 aspect-video overflow-hidden bg-black sm:mb-5">
+                        <HeroVideo />
                       </div>
-                    ))}
-                  </div>
+                    ) : null}
+                    <div className="columns-2 gap-3 sm:gap-4 xl:columns-3">
+                      {service.images.map((image, imageIndex) => (
+                        <div
+                          key={image}
+                          className="group mb-3 break-inside-avoid overflow-hidden bg-black sm:mb-4"
+                        >
+                          <img
+                            src={getOptimizedImagePath(image)}
+                            alt={`${service.service} photo ${imageIndex + 1}`}
+                            loading="lazy"
+                            decoding="async"
+                            className="block h-auto w-full transition-transform duration-700 group-hover:scale-105"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </>
                 ) : (
                   <div
                     role="img"
